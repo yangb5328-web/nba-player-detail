@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yangb5328-web.github.io/nba-player-detail/sitemap.xml
