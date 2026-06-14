@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="NBA球员详情页 - 查看NBA球员的完整数据统计、赛季表现和生涯简介。包含场均得分、篮板、助攻等核心数据。" />
+  <meta name="keywords" content="NBA球员,篮球数据,球员详情,NBA统计,球员信息,NBA数据库" />
+  <meta name="author" content="NBA Stats Hub" />
+  <meta name="robots" content="index, follow" />
+  <meta name="language" content="zh-CN" />
+  <link rel="canonical" href="https://yangb5328-web.github.io/nba-player-detail/" />
+  <meta property="og:title" content="NBA球员详情 | 完整数据统计与生涯简介" />
+  <meta property="og:description" content="🏀 NBA球员完整数据统计。场均得分、篮板、助攻等核心指标一览。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://yangb5328-web.github.io/nba-player-detail/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NBA球员详情" />
+  <meta name="twitter:description" content="NBA球员完整数据统计" />
+  <title>NBA球员详情 | 完整数据统计与生涯简介</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container detail-container">
+    <header>
+      <h1 id="player-name">球员详情</h1>
+      <p id="player-team"></p>
+    </header>
+
+    <section class="player-info">
+      <div class="player-summary" id="player-summary"></div>
+      <div class="player-stats">
+        <h2>本赛季核心数据</h2>
+        <ul id="stat-list"></ul>
+      </div>
+    </section>
+
+    <section class="player-more">
+      <h2>球员简介</h2>
+      <p id="player-description"></p>
+    </section>
+
+    <div class="detail-actions">
+      <a class="button" href="index.html">返回排行榜</a>
+    </div>
+  </div>
+
+  <script src="players.js"></script>
+  <script>
+    function getQueryParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    window.addEventListener('load', () => {
+      const playerId = getQueryParam('id');
+      const player = window.playersData.find(item => item.id === playerId);
+      if (!player) {
+        document.getElementById('player-name').textContent = '球员未找到';
+        document.getElementById('player-description').textContent = '请返回首页选择球员。';
+        return;
+      }
+
+      document.getElementById('player-name').textContent = player.name;
+      document.getElementById('player-team').textContent = `${player.team} • ${player.position}`;
+      document.getElementById('player-summary').innerHTML = `
+        <p><strong>赛季场均得分：</strong>${player.points} 分</p>
+        <p><strong>赛季场均篮板：</strong>${player.rebounds} 个</p>
+        <p><strong>赛季场均助攻：</strong>${player.assists} 次</p>
+      `;
+
+      const statList = document.getElementById('stat-list');
+      const stats = [
+        { label: '得分', value: player.points },
+        { label: '篮板', value: player.rebounds },
+        { label: '助攻', value: player.assists },
+        { label: '抢断', value: player.steals },
+        { label: '盖帽', value: player.blocks },
+        { label: '命中率', value: player.fgp },
+      ];
+
+      statList.innerHTML = stats.map(stat => `<li><span>${stat.label}：</span>${stat.value}</li>`).join('');
+      document.getElementById('player-description').textContent = player.description;
+    });
+  </script>
+</body>
+</html>
